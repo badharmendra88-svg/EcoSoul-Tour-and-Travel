@@ -142,10 +142,10 @@ export default async function HomePage() {
             </div>
           </div>
           {/* Booking card with stacked "cards" behind it for a 3D layered look */}
-          <div className="relative lg:[perspective:1400px]">
+          <div className="relative min-w-0 lg:[perspective:1400px]">
             <div aria-hidden="true" className="absolute inset-x-6 top-3 -bottom-3 rounded-2xl bg-white/15 lg:inset-x-8 lg:-bottom-5" />
             <div aria-hidden="true" className="absolute inset-x-12 top-6 -bottom-6 rounded-2xl bg-white/10 lg:inset-x-16 lg:-bottom-10" />
-            <div className="relative transition-transform duration-700 lg:[transform:rotateY(-5deg)_rotateX(2deg)] lg:hover:[transform:none]">
+            <div className="relative min-w-0 transition-transform duration-700 lg:[transform:rotateY(-5deg)_rotateX(2deg)] lg:hover:[transform:none]">
               <HeroBooking rates={rates} destinations={destinations.map((d) => d.name)} tripTypes={Object.values(tripTypes)} />
             </div>
           </div>
