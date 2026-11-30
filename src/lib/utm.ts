@@ -27,6 +27,18 @@ export function captureUtm() {
   }
 }
 
+/**
+ * Records tags for an in-site click (e.g. a popup CTA). Client-side navigation doesn't
+ * re-run captureUtm, so this stores them directly. First touch still wins: a visitor
+ * who arrived from an ad keeps that ad as the enquiry's source.
+ */
+export function rememberUtm(utm: Utm) {
+  try {
+    if (sessionStorage.getItem(KEY)) return;
+    sessionStorage.setItem(KEY, JSON.stringify({ ...utm, landing: utm.landing?.slice(0, 200) }));
+  } catch {}
+}
+
 export function readUtm(): Utm | undefined {
   try {
     const raw = sessionStorage.getItem(KEY);
