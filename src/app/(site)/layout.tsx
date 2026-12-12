@@ -1,7 +1,7 @@
 import { CookieConsent } from "@/components/CookieConsent";
-import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { HelpChat } from "@/components/HelpChat";
 import { MobileEnquiryBar } from "@/components/MobileEnquiryBar";
 import { SiteSettingsProvider } from "@/components/SiteSettingsProvider";
 import { PromoPopup } from "@/components/PromoPopup";
@@ -53,7 +53,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main">{children}</main>
       <Footer />
       <MobileEnquiryBar />
-      <FloatingWhatsApp />
+      {/* Help chat replaces the floating WhatsApp button: bot answers first, then hands over to WhatsApp */}
+      <HelpChat />
       <UtmCapture />
       <TiltEffects />
       <PromoPopup />
