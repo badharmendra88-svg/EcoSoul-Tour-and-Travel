@@ -6,9 +6,9 @@ import { getPublishedDestinations, getPublishedPackages } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Uttarakhand Tour Packages for Family & Pilgrimage",
+  title: "Uttarakhand Tour Packages from Delhi | Family Trips",
   description:
-    "Compare Uttarakhand tour packages with day-wise itineraries, clear inclusions and exclusions. Nainital, Mussoorie, Rishikesh, Kumaon, Jim Corbett and Char Dham.",
+    "Compare Uttarakhand tour packages from Delhi for family holidays and pilgrimage trips. Explore Nainital, Mussoorie, Rishikesh, Kumaon, Jim Corbett and Char Dham with day-wise plans and clear inclusions.",
   path: "/uttarakhand/tour-packages/",
 });
 

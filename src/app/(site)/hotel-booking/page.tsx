@@ -6,9 +6,9 @@ import { kumaonPath } from "@/config/kumaon";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Uttarakhand Hotel & Homestay Booking",
+  title: "Hotels & Homestays in Uttarakhand | Nainital & More",
   description:
-    "Hotel, resort and homestay booking in Nainital, Bhimtal, Mukteshwar, Rishikesh, Mussoorie and across Uttarakhand. Share your dates and room needs for a written quote.",
+    "Find hotels, resorts and homestays in Nainital, Bhimtal, Mukteshwar, Rishikesh, Mussoorie and across Uttarakhand. Share your travel dates, guests and room preferences to request available stay options and a written quote.",
   path: "/hotel-booking/",
 });
 

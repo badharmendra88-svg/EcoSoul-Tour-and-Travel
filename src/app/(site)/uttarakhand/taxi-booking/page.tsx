@@ -3,9 +3,9 @@ import { RouteTable } from "@/components/RouteTable";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Uttarakhand Taxi Service & Cab Rental with Driver",
+  title: "Uttarakhand Taxi Service | Cab Rental with Driver",
   description:
-    "Uttarakhand taxi service and cab rental with driver for outstation, round-trip, one-way and group travel. Sedans, SUVs and tempo travellers with itemised quotes.",
+    "Book an Uttarakhand taxi service for one-way drops, round trips, airport and railway station transfers, local sightseeing and multi-day tours. Sedan, SUV and tempo traveller options with an itemised quote.",
   path: "/uttarakhand/taxi-booking/",
 });
 

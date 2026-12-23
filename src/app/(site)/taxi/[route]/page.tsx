@@ -57,12 +57,18 @@ export async function generateMetadata({ params }: { params: Promise<{ route: st
   const dest = destinations.find((d) => d.slug === destinationSlugFor(r.to.id));
   const from = shortName(r.from);
   const to = shortName(r.to);
+  const isKathgodamNainital = r.slug === "kathgodam-to-nainital";
   const meta = pageMeta({
-    // Admin → Settings → Website prices decides whether a ₹ figure may appear in search results
-    title: rates.showFares ? `${from} to ${to} Taxi: ${rupees(cheapest.oneWay.low)}+ Fare` : `${from} to ${to} Taxi Service`,
-    description: rates.showFares
-      ? `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way and round-trip fares for sedan, SUV and tempo traveller, plus a written quote.`
-      : `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way or round trip in a sedan, SUV or tempo traveller, with a written quote.`,
+    // Admin → Settings → Website prices decides whether a ₹ figure may appear in search results.
+    // Use the full railhead name for this high-intent station-to-destination page.
+    title: isKathgodamNainital
+      ? "Kathgodam Railway Station to Nainital Taxi | Fare & Booking"
+      : rates.showFares ? `${from} to ${to} Taxi: ${rupees(cheapest.oneWay.low)}+ Fare` : `${from} to ${to} Taxi Service`,
+    description: isKathgodamNainital
+      ? "Need a taxi from Kathgodam Railway Station to Nainital? Compare sedan and SUV options for the 35 km hill drive, share your train details and request a written fare quote."
+      : rates.showFares
+        ? `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way and round-trip fares for sedan, SUV and tempo traveller, plus a written quote.`
+        : `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way or round trip in a sedan, SUV or tempo traveller, with a written quote.`,
     path: routePath(r),
     image: dest?.imageUrl ?? heroForPlace(r.to.id).url,
     imageAlt: dest?.imageUrl ? dest.imageAlt : heroForPlace(r.to.id).alt,
@@ -95,6 +101,18 @@ export default async function RoutePage({ params }: { params: Promise<{ route: s
   const toSame = routePages.filter((x) => x.to.id === r.to.id && x.slug !== r.slug).slice(0, 6);
 
   const faqs = [
+    ...(r.slug === "kathgodam-to-nainital"
+      ? [
+          {
+            q: "Where will the taxi meet me at Kathgodam Railway Station?",
+            a: "Share your train number and arrival time in the enquiry. We will coordinate the meeting point and driver details with you before the journey; station-side traffic and parking arrangements can change.",
+          },
+          {
+            q: "What details should I share when booking this taxi?",
+            a: "Please share your arrival date, train number, number of travellers, luggage, Nainital hotel or drop location, and whether you need a one-way drop or a return vehicle.",
+          },
+        ]
+      : []),
     { q: `How far is ${to} from ${from}?`, a: `${to} is about ${r.km} km from ${from} by road — usually a ${r.time} drive, depending on traffic, weather and stops.` },
     showFares
       ? {
@@ -334,6 +352,26 @@ export default async function RoutePage({ params }: { params: Promise<{ route: s
               <ul className="mt-4 list-disc space-y-1 pl-5 text-slate-700">
                 {info.highlights.map((h) => <li key={h}>{h}</li>)}
               </ul>
+            </section>
+          )}
+
+          {r.slug === "kathgodam-to-nainital" && (
+            <section aria-labelledby="train-pickup-title" className="rounded-2xl border border-forest-100 bg-forest-50/50 p-5 sm:p-6">
+              <h2 id="train-pickup-title" className="h2">Arriving at Kathgodam by train?</h2>
+              <p className="mt-3 leading-relaxed text-slate-700">
+                Kathgodam is the railhead for this part of Kumaon. The drive to Nainital is about 35 km and typically takes 1–1.5 hours, although traffic, weather and town-entry restrictions can affect the journey.
+              </p>
+              <h3 className="mt-4 font-semibold text-forest-900">Share these details in your taxi enquiry</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-700">
+                <li>Train name or number and scheduled arrival time.</li>
+                <li>Travel date, passenger count and luggage details.</li>
+                <li>Your Nainital hotel name or preferred drop point.</li>
+                <li>Whether you need a one-way drop or a return taxi.</li>
+              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                We coordinate the pickup details with you before travel. In peak periods, parking and vehicle access near Nainital’s Mall Road may be restricted, so confirm your hotel’s nearest permitted drop point.
+              </p>
+              <a href="#book" className="btn-primary mt-4 inline-flex px-5 py-3">Request Kathgodam pickup</a>
             </section>
           )}
 

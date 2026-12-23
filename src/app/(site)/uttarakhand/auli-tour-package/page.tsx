@@ -9,9 +9,9 @@ const PATH = "/uttarakhand/auli-tour-package/";
 export async function generateMetadata() {
   const auli = (await getPublishedDestinations()).find((d) => d.slug === "auli");
   return pageMeta({
-    title: "Auli Tour Package — Snow, Skiing & Nanda Devi Views",
+    title: "Auli Tour Package from Delhi | Snow & Skiing",
     description:
-      "Auli tour package from Delhi, Haridwar or Dehradun: stays in Auli or Joshimath, SUV with hill driver, snow and skiing days, Gorson Bugyal walk and Nanda Devi views.",
+      "Plan an Auli tour package from Delhi, Haridwar or Dehradun with stays in Auli or Joshimath, a private hill-drive, seasonal snow and skiing, Gorson Bugyal and Nanda Devi views. Check snow and ropeway status before travel.",
     path: PATH,
     image: auli?.imageUrl,
     imageAlt: auli?.imageAlt,
