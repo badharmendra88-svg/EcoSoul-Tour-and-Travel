@@ -7,9 +7,9 @@ import { pageMeta } from "@/lib/seo";
 const PATH = "/uttarakhand/kedarnath-yatra-package/";
 
 const meta = pageMeta({
-  title: "Kedarnath Yatra Package from Haridwar & Delhi",
+  title: "Kedarnath Yatra Package from Haridwar | 4–5 Days",
   description:
-    "Kedarnath yatra package with hotels at Guptkashi or Sitapur, an SUV with hill driver, trek or helicopter guidance and registration help. 4–5 days from Haridwar.",
+    "Book a Kedarnath yatra package from Haridwar or Rishikesh with stays near Guptkashi or Sitapur, private hill transport, trek planning and guidance for official registration and IRCTC HeliYatra.",
   path: PATH,
 });
 export const metadata = {
