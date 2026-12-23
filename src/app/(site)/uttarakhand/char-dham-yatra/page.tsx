@@ -9,9 +9,9 @@ import { officialLinks, site } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 
 const meta = pageMeta({
-  title: "Char Dham Yatra Packages & Planning: Route, Registration",
+  title: "Char Dham Yatra Package from Haridwar | Route & Stay",
   description:
-    "Char Dham Yatra packages for Yamunotri, Gangotri, Kedarnath and Badrinath: a 10-day route, hotels, SUV with hill driver, and registration and helicopter guidance.",
+    "Plan a 9–12 day Char Dham Yatra package from Haridwar or Rishikesh covering Yamunotri, Gangotri, Kedarnath and Badrinath, with hotels, private hill transport and guidance for official registration.",
   path: "/uttarakhand/char-dham-yatra/",
 });
 export const metadata = {
