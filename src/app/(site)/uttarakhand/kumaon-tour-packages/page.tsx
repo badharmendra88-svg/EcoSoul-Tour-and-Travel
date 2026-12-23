@@ -10,9 +10,9 @@ import { getPublishedPackages } from "@/lib/queries";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Kumaon Tour Packages — Nainital, Almora & More",
+  title: "Kumaon Tour Package from Delhi | 7-Day Circuit",
   description:
-    "Kumaon tour packages for Nainital, Bhimtal, Naukuchiatal, Mukteshwar, Ranikhet and Almora: hotels, car with hill driver, day-wise plans and a 7-day Kumaon circuit.",
+    "Explore a 7-day Kumaon tour package from Delhi covering Nainital, Bhimtal, Mukteshwar, Almora and Ranikhet, with hotel options, private hill transport and a flexible day-wise itinerary.",
   path: KUMAON_HUB_PATH,
 });
 
