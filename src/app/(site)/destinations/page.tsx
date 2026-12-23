@@ -60,6 +60,8 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
         <p className="mt-6 text-sm text-slate-500" aria-live="polite">
           Showing {list.length} destination{list.length === 1 ? "" : "s"}
         </p>
+        <h2 className="h2 mt-8">Explore Uttarakhand destinations</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">Compare destinations by region and travel style. Open a place guide for local highlights, suggested stays and nearby travel connections.</p>
         <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {list.map((d) => (
             <DestinationCard key={d.id} d={d} layout="grid" />
@@ -74,7 +76,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
 
       <section className="container-page pb-12" aria-labelledby="destination-planning">
         <div className="mx-auto max-w-4xl rounded-2xl border border-forest-100 bg-forest-50/60 p-6 sm:p-8">
-          <h2 id="destination-planning" className="h2">Plan a Uttarakhand trip by region</h2>
+          <h2 id="destination-planning" className="h2">Plan a trip to Uttarakhand by region</h2>
           <p className="mt-3 leading-relaxed text-slate-700">
             Kumaon is known for its lakes, oak forests and Himalayan viewpoints. Start with Nainital, Bhimtal or Naukuchiatal for a relaxed lake holiday, or include Mukteshwar, Almora and Ranikhet for quieter mountain stays. In Garhwal, combine Rishikesh and Mussoorie for an easier short break, or plan a separate journey to Auli and the Char Dham circuit with suitable travel days and weather buffers.
           </p>
@@ -84,7 +86,7 @@ export default async function DestinationsPage({ searchParams }: { searchParams:
             {[
               ["Nainital", "/destinations/nainital/"],
               ["Bhimtal", "/destinations/bhimtal/"],
-              ["Naukuchiatal", "/destinations/naukuchiatal/"],
+              ["Naukuchiatal tour package", "/uttarakhand/naukuchiatal-tour-package/"],
               ["Mukteshwar", "/destinations/mukteshwar/"],
               ["Ranikhet", "/destinations/ranikhet/"],
               ["Almora", "/destinations/almora/"],
