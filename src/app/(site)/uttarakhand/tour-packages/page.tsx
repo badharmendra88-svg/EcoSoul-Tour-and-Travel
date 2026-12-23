@@ -94,6 +94,8 @@ export default async function PackagesPage({ searchParams }: { searchParams: Pro
           {packages.length} package{packages.length === 1 ? "" : "s"} found
         </p>
 
+        <h2 className="h2 mt-8">Browse Uttarakhand tour packages</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">Compare available itineraries by destination, trip type and duration. Each package links to its own route plan, inclusions and enquiry details.</p>
         <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {packages.map((p) => (
             <PackageCard key={p.id} pkg={p} layout="grid" />
