@@ -94,6 +94,8 @@ export default async function PackagesPage({ searchParams }: { searchParams: Pro
           {packages.length} package{packages.length === 1 ? "" : "s"} found
         </p>
 
+        <h2 className="h2 mt-8">Browse Uttarakhand tour packages</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">Compare available itineraries by destination, trip type and duration. Each package links to its own route plan, inclusions and enquiry details.</p>
         <div className="mt-4 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {packages.map((p) => (
             <PackageCard key={p.id} pkg={p} layout="grid" />
@@ -106,6 +108,47 @@ export default async function PackagesPage({ searchParams }: { searchParams: Pro
             <Link href="/customise-my-trip/" className="btn-primary mt-4">Customise My Trip</Link>
           </div>
         )}
+
+        <section className="mt-12 max-w-4xl" aria-labelledby="choose-package">
+          <h2 id="choose-package" className="h2">Choose the right Uttarakhand tour package</h2>
+          <p className="mt-3 leading-relaxed text-slate-700">
+            The best itinerary depends on your starting city, trip length, travel season and the pace you prefer. For a first family holiday, a Kumaon route can combine Nainital with Bhimtal or nearby hill towns. Travellers looking for riverside experiences can plan around Rishikesh, while Auli and the Char Dham circuit need season-specific planning and additional road-time buffers.
+          </p>
+          <h3 className="mt-6 font-semibold text-forest-900">Popular package destinations</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">Explore separate trip ideas for each destination, instead of choosing only by package duration.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[
+              ["Nainital", "/uttarakhand/nainital-tour-package/"],
+              ["Bhimtal", "/uttarakhand/bhimtal-tour-package/"],
+              ["Mukteshwar", "/uttarakhand/mukteshwar-tour-package/"],
+              ["Ranikhet", "/uttarakhand/ranikhet-tour-package/"],
+              ["Almora", "/uttarakhand/almora-tour-package/"],
+              ["Auli", "/uttarakhand/auli-tour-package/"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="rounded-full border border-forest-200 bg-white px-3 py-1.5 text-sm font-medium text-forest-800 hover:border-forest-500">{label}</Link>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="card p-5">
+              <h3 className="font-semibold text-forest-900">Kumaon family holidays</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">Compare lake towns and hill stays, and decide whether to keep one base or travel between Nainital, Bhimtal, Mukteshwar and Almora.</p>
+              <Link href="/uttarakhand/kumaon-tour-packages/" className="mt-3 inline-flex font-semibold text-forest-800 underline underline-offset-4">View Kumaon itineraries</Link>
+            </div>
+            <div className="card p-5">
+              <h3 className="font-semibold text-forest-900">Pilgrimage and mountain trips</h3>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">Check official yatra registration, seasonal opening information and realistic driving days before confirming Char Dham or Kedarnath travel.</p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <Link href="/uttarakhand/char-dham-yatra/" className="font-semibold text-forest-800 underline underline-offset-4">Char Dham planning</Link>
+                <Link href="/uttarakhand/kedarnath-yatra-package/" className="font-semibold text-forest-800 underline underline-offset-4">Kedarnath planning</Link>
+              </div>
+            </div>
+          </div>
+          <div className="mt-6 rounded-xl bg-forest-50 p-5">
+            <h3 className="font-semibold text-forest-900">What happens after you enquire?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">We check the travel dates and partner availability, then send a written quote with the itinerary, hotel category, vehicle, inclusions, exclusions and quote validity. An enquiry is not a confirmed booking; confirmation follows your acceptance and the agreed advance.</p>
+            <Link href="/customise-my-trip/" className="mt-3 inline-flex font-semibold text-forest-800 underline underline-offset-4">Plan a custom Uttarakhand trip</Link>
+          </div>
+        </section>
 
         <p className="mt-10 max-w-3xl text-sm text-slate-500">
           Prices are quoted after we confirm dates, hotel category and vehicle. Each quote states the price basis (per person, per
