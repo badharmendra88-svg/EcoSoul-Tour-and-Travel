@@ -112,7 +112,21 @@ export default async function PackagesPage({ searchParams }: { searchParams: Pro
           <p className="mt-3 leading-relaxed text-slate-700">
             The best itinerary depends on your starting city, trip length, travel season and the pace you prefer. For a first family holiday, a Kumaon route can combine Nainital with Bhimtal or nearby hill towns. Travellers looking for riverside experiences can plan around Rishikesh, while Auli and the Char Dham circuit need season-specific planning and additional road-time buffers.
           </p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <h3 className="mt-6 font-semibold text-forest-900">Popular package destinations</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">Explore separate trip ideas for each destination, instead of choosing only by package duration.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {[
+              ["Nainital", "/uttarakhand/nainital-tour-package/"],
+              ["Bhimtal", "/uttarakhand/bhimtal-tour-package/"],
+              ["Mukteshwar", "/uttarakhand/mukteshwar-tour-package/"],
+              ["Ranikhet", "/uttarakhand/ranikhet-tour-package/"],
+              ["Almora", "/uttarakhand/almora-tour-package/"],
+              ["Auli", "/uttarakhand/auli-tour-package/"],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="rounded-full border border-forest-200 bg-white px-3 py-1.5 text-sm font-medium text-forest-800 hover:border-forest-500">{label}</Link>
+            ))}
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="card p-5">
               <h3 className="font-semibold text-forest-900">Kumaon family holidays</h3>
               <p className="mt-1 text-sm leading-relaxed text-slate-600">Compare lake towns and hill stays, and decide whether to keep one base or travel between Nainital, Bhimtal, Mukteshwar and Almora.</p>
