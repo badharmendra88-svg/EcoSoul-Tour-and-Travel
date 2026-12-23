@@ -2,9 +2,9 @@ import { TransportLanding, commonTransportFaqs } from "@/components/TransportLan
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Local Sightseeing Taxi in Uttarakhand",
+  title: "Local Sightseeing Taxi in Nainital & Uttarakhand",
   description:
-    "Book a local sightseeing taxi in Nainital, Mussoorie, Rishikesh and other Uttarakhand towns. Half-day and full-day options with clear km/hour inclusions.",
+    "Book a local sightseeing taxi in Nainital, Mussoorie, Rishikesh, Haridwar and other Uttarakhand towns. Request a half-day or full-day car with driver and clear kilometre and hour inclusions.",
   path: "/uttarakhand/local-sightseeing-taxi/",
 });
 
