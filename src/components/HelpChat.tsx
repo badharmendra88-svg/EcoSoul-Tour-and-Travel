@@ -26,7 +26,6 @@ export function HelpChat() {
         onClick={toggle}
         aria-expanded={open}
         aria-controls="help-chat"
-        aria-label={open ? "Close help chat" : "Open help chat"}
         className="fixed right-4 bottom-20 z-30 flex items-center gap-2 rounded-full bg-forest-700 py-3 pr-5 pl-4 font-semibold text-white shadow-xl shadow-black/25 transition-transform hover:-translate-y-0.5 sm:right-5 sm:bottom-5"
       >
         {open ? (
