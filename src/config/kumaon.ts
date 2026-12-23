@@ -25,9 +25,9 @@ export const kumaonPlaces: KumaonPlace[] = [
   {
     id: "nainital",
     name: "Nainital",
-    title: "Nainital Tour Package — Lakes, Mall Road & Views",
+    title: "Nainital Tour Package from Delhi | Family Trips",
     description:
-      "Nainital tour package from Delhi, Kathgodam or Pantnagar: lake-view hotels, SUV with hill driver, Naini Lake boating, Snow View, Tiffin Top and the Bhimtal lakes.",
+      "Plan a Nainital tour package from Delhi, Kathgodam or Pantnagar with hotel options, a private car with hill driver, Naini Lake, Mall Road, Snow View and nearby Bhimtal, Sattal and Naukuchiatal.",
     intro:
       "Kumaon's favourite hill station — Naini Lake, the Mall Road and Himalayan viewpoints — with hotels in your category, a car with an experienced hill driver and a relaxed day-wise plan.",
     altitude: "About 2,080 m",
@@ -67,9 +67,9 @@ export const kumaonPlaces: KumaonPlace[] = [
   {
     id: "bhimtal",
     name: "Bhimtal",
-    title: "Bhimtal Tour Package — Lake Stay near Nainital",
+    title: "Bhimtal Tour Package | Lake Stay near Nainital",
     description:
-      "Bhimtal tour package: a quiet lake stay near Nainital with boating to the island, Bhimeshwar temple, Sattal and Naukuchiatal, and a car with hill driver.",
+      "Book a Bhimtal tour package for a peaceful lake holiday near Nainital. Plan boating, Sattal, Naukuchiatal, hotel stays and private transfers from Kathgodam or Delhi.",
     intro:
       "A calmer lake holiday 22 km from Nainital — boating to the island, lakeside walks and easy day trips — with hotels, transfers and a car with an experienced hill driver.",
     altitude: "About 1,370 m",
@@ -109,9 +109,9 @@ export const kumaonPlaces: KumaonPlace[] = [
   {
     id: "naukuchiatal",
     name: "Naukuchiatal",
-    title: "Naukuchiatal Tour Package — Quiet Lake Stay",
+    title: "Naukuchiatal Tour Package | Lake Holiday",
     description:
-      "Naukuchiatal tour package: a peaceful stay at the 'lake of nine corners' near Bhimtal, with boating, kayaking, paragliding, birdwatching and transfers from Kathgodam.",
+      "Plan a Naukuchiatal lake holiday near Bhimtal with boating, kayaking, birdwatching, nearby Nainital sightseeing and transfers from Kathgodam or Pantnagar.",
     intro:
       "The quietest of the Nainital lakes — boating, kayaking, birdwatching and paragliding at the 'lake of nine corners' — with a lake-view stay and transfers from Kathgodam, Pantnagar or Delhi.",
     altitude: "About 1,220 m",
@@ -151,9 +151,9 @@ export const kumaonPlaces: KumaonPlace[] = [
   {
     id: "mukteshwar",
     name: "Mukteshwar",
-    title: "Mukteshwar Tour Package — Himalayan Views",
+    title: "Mukteshwar Tour Package | Himalayan View Stay",
     description:
-      "Mukteshwar tour package: orchard stays with Himalayan views, Mukteshwar Dham temple, Chauli ki Jali cliffs and sunrise over the snow peaks, with transfers from Kathgodam.",
+      "Explore a Mukteshwar tour package with orchard cottages, Himalayan views, Mukteshwar Dham, Chauli ki Jali and private transfers from Kathgodam, Pantnagar or Delhi.",
     intro:
       "Snow-peak sunrises, apple orchards and quiet forest walks — a Mukteshwar stay with hotels or cottages, a car with an experienced hill driver and transfers from Kathgodam, Pantnagar or Delhi.",
     altitude: "About 2,170 m",
@@ -193,9 +193,9 @@ export const kumaonPlaces: KumaonPlace[] = [
   {
     id: "ranikhet",
     name: "Ranikhet",
-    title: "Ranikhet Tour Package — Pine Forests & Orchards",
+    title: "Ranikhet Tour Package | Kumaon Hill Holiday",
     description:
-      "Ranikhet tour package: a quiet cantonment town with pine forests, Chaubatia orchards, Jhula Devi temple, the Kumaon Regiment museum and Himalayan views.",
+      "Plan a Ranikhet tour package with pine forests, Chaubatia Gardens, Jhula Devi Temple, Himalayan viewpoints and a private car with an experienced hill driver.",
     intro:
       "Pine forests, orchards and a calm, clean cantonment town — a Ranikhet holiday with hotels, a car with an experienced hill driver and easy add-ons to Almora, Kausani or Jim Corbett.",
     altitude: "About 1,870 m",
@@ -235,9 +235,9 @@ export const kumaonPlaces: KumaonPlace[] = [
   {
     id: "almora",
     name: "Almora",
-    title: "Almora Tour Package — Temples, Bazaars & Binsar",
+    title: "Almora Tour Package | Jageshwar & Binsar",
     description:
-      "Almora tour package: Kasar Devi, the Jageshwar temples, old bazaars and bal mithai, sunset at Bright End Corner and Binsar sanctuary, with a car and hill driver.",
+      "Explore an Almora tour package covering Kasar Devi, Jageshwar Dham, Binsar Wildlife Sanctuary, Lala Bazaar and Bright End Corner with private hill transport.",
     intro:
       "Kumaon's cultural heart — old temples, stone bazaars and ridge-top views — with hotels, a car with an experienced hill driver and day trips to Jageshwar and Binsar.",
     altitude: "About 1,650 m",
