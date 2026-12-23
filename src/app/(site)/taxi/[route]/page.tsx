@@ -63,12 +63,12 @@ export async function generateMetadata({ params }: { params: Promise<{ route: st
     // Use the full railhead name for this high-intent station-to-destination page.
     title: isKathgodamNainital
       ? "Kathgodam Railway Station to Nainital Taxi | Fare & Booking"
-      : rates.showFares ? `${from} to `${to} Taxi: `${rupees(cheapest.oneWay.low)}+ Fare` : `${from} to `${to} Taxi Service`,
+      : rates.showFares ? `${from} to ${to} Taxi: ${rupees(cheapest.oneWay.low)}+ Fare` : `${from} to ${to} Taxi Service`,
     description: isKathgodamNainital
       ? "Need a taxi from Kathgodam Railway Station to Nainital? Compare sedan and SUV options for the 35 km hill drive, share your train details and request a written fare quote."
       : rates.showFares
-        ? `${from} to `${to} taxi with a hill driver: `${r.km} km, `${r.time}. One-way and round-trip fares for sedan, SUV and tempo traveller, plus a written quote.`
-        : `${from} to `${to} taxi with a hill driver: `${r.km} km, `${r.time}. One-way or round trip in a sedan, SUV or tempo traveller, with a written quote.`,
+        ? `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way and round-trip fares for sedan, SUV and tempo traveller, plus a written quote.`
+        : `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way or round trip in a sedan, SUV or tempo traveller, with a written quote.`,
     path: routePath(r),
     image: dest?.imageUrl ?? heroForPlace(r.to.id).url,
     imageAlt: dest?.imageUrl ? dest.imageAlt : heroForPlace(r.to.id).alt,
