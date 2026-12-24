@@ -162,6 +162,24 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
             </section>
           )}
 
+          <section className="rounded-2xl border border-forest-100 bg-forest-50/60 p-6">
+            <h2 className="font-semibold text-forest-900">What to confirm before booking</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              Before accepting a quote, make sure the written details match your trip. Ask us to confirm:
+            </p>
+            <ul className="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+              <li>Travel dates, number of nights and day-wise route.</li>
+              <li>Hotel names or category, room occupancy and meal plan.</li>
+              <li>Vehicle type, passenger capacity and included travel days.</li>
+              <li>Whether tolls, parking, permits and state taxes are included or extra.</li>
+              <li>Price basis, applicable taxes, advance amount and balance-payment terms.</li>
+              <li>Quote validity, availability and cancellation conditions.</li>
+            </ul>
+            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              The accepted written quote and booking terms—not an enquiry alone—confirm the agreed arrangements.
+            </p>
+          </section>
+
           <section className="grid gap-6 sm:grid-cols-2">
             <div className="card p-6">
               <h2 className="text-lg font-semibold text-forest-900">Inclusions</h2>
