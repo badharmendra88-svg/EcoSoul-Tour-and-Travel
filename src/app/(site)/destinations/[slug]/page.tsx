@@ -5,6 +5,7 @@ import { WhatsAppButton } from "@/components/ContactButtons";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { QuickAnswer } from "@/components/QuickAnswer";
 import { destinationSlugFor, routePages, routePath, shortName } from "@/config/journeys";
 import { destinationGuides } from "@/config/destination-guides";
 import { kumaonById, kumaonPath } from "@/config/kumaon";
@@ -79,7 +80,10 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
       <div className="container-page grid gap-10 py-12 lg:grid-cols-[1fr_320px]">
         <article className="prose-body min-w-0">
-          <p className="text-lg">{d.intro}</p>
+          <QuickAnswer>
+            <strong>{d.name}</strong> is best visited during {d.bestTime.toLowerCase()}.
+            Plan around {d.suggestedDuration.toLowerCase()}. {d.howToReach}
+          </QuickAnswer>
 
           {/* AEO: direct answers near the top */}
           <div className="grid gap-4 not-prose sm:grid-cols-3">
@@ -150,6 +154,16 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
               </ul>
             </>
           )}
+
+          <section aria-labelledby="before-you-travel">
+            <h2 id="before-you-travel">Before you travel to {d.name}</h2>
+            <ul>
+              <li>Confirm your stay location and the nearest practical vehicle drop-off point, especially if your accommodation is in a restricted or narrow-road area.</li>
+              <li>Recheck weather, road access and any local advisories shortly before departure; mountain conditions can change after an itinerary is prepared.</li>
+              <li>Keep some flexibility in your schedule for traffic, sightseeing stops and seasonal delays.</li>
+              <li>For busy dates and long weekends, confirm accommodation and transport availability before treating a proposed itinerary as final.</li>
+            </ul>
+          </section>
 
           <p className="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900">
             Driving times, weather and access change with the season. Check current road and weather advisories before you travel;

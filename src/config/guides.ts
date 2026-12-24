@@ -30,7 +30,7 @@ export const guides: Guide[] = [
     metaTitle: "Best Time to Visit Uttarakhand (Month-by-Month Guide)",
     description: "When to visit Uttarakhand for hill stations, snow, Char Dham, the Valley of Flowers and Jim Corbett — month by month, with what to avoid in the monsoon.",
     quickAnswer:
-      "The best time to visit Uttarakhand is March to June and September to November, when days are clear and roads are open. Visit in December to February for snow (Auli, Dhanaulti) and avoid July–August if you can, when monsoon landslides often close hill roads.",
+      "For many lower hill-station trips, March to June and September to November are popular travel windows. The best month depends on your destination and plans: winter for possible snow, the monsoon for the Valley of Flowers, and the annual opening period for Char Dham. Monsoon rain can disrupt mountain roads, while snowfall and clear views are never guaranteed. Check local weather, road status and official seasonal notices close to departure.",
     reviewed: "2026-10-26",
     readMinutes: 5,
     widget: "seasons",
@@ -78,9 +78,9 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
-      { q: "Which month is best for Uttarakhand?", a: "October is the best single month: clear Himalayan views, pleasant days and open roads. April–June is also excellent but busier." },
+      { q: "Which month is best for Uttarakhand?", a: "There is no single best month for every part of the state. October often suits travellers seeking autumn weather and mountain views; March–June works for many lower hill stations, while winter is chosen for possible snow. Check destination-specific conditions before fixing dates." },
       { q: "When does it snow in Uttarakhand?", a: "Snow usually falls from late December to February at higher places such as Auli, and occasionally at Dhanaulti and Nainital. Snowfall varies every year." },
-      { q: "Is it safe to visit Uttarakhand in the monsoon?", a: "It is possible but plan carefully: landslides can close roads for hours or days in July–August. Keep buffer days, avoid night driving and follow official advisories." },
+      { q: "Can I travel to Uttarakhand during the monsoon?", a: "Some lower-altitude destinations remain visitable, and the Valley of Flowers is a seasonal monsoon attraction. However, heavy rain can trigger landslides, road closures and delays. Check official weather and road advisories, keep flexible buffer days and avoid travelling through affected stretches." },
       { q: "When is the Char Dham yatra open?", a: "The temples usually open in late April or May and close around October–November. Exact dates are announced each year by the temple authorities." },
     ],
     related: [
@@ -140,9 +140,9 @@ export const guides: Guide[] = [
     ],
     faqs: [
       { q: "How many days does the Char Dham Yatra take?", a: "About 10–12 days by road from Haridwar or Rishikesh, plus 1–2 buffer days. Do Dham (Kedarnath and Badrinath) takes 6–7 days." },
-      { q: "Is registration compulsory for Char Dham?", a: "Yes. Every pilgrim must register on the official Uttarakhand Registration & Tourist Care portal before travelling." },
+      { q: "What should I check before Char Dham registration?", a: "Check the current season's instructions on the official Uttarakhand Registration & Tourist Care portal. Registration steps, document requirements and arrangements can change; complete the applicable process for every pilgrim before departure." },
       { q: "What is the correct order of the Char Dham?", a: "Traditionally Yamunotri, Gangotri, Kedarnath and then Badrinath — travelling from west to east." },
-      { q: "How do I book a Kedarnath helicopter?", a: "Only on the official IRCTC HeliYatra portal. Tickets are issued in the pilgrim's name, so beware of agents or websites selling them." },
+      { q: "How do I book a Kedarnath helicopter?", a: "Use only the official helicopter-booking portal identified by the Uttarakhand authorities for the current yatra season. Check the current government instructions and passenger details before payment; avoid unsolicited agents and unofficial ticket sellers." },
       { q: "Can elderly people do the Char Dham Yatra?", a: "Yes, many do — with a slower plan, rest days, an SUV for comfort, ponies or palkis for the treks and a doctor's clearance first." },
     ],
     related: [
@@ -157,7 +157,7 @@ export const guides: Guide[] = [
     metaTitle: "Kedarnath Trip Guide: Trek, Helicopter, Best Time & Days",
     description: "How to reach Kedarnath: road to Sonprayag, the Gaurikund trek, helicopter booking on the official portal, how many days you need, the best months and what to carry.",
     quickAnswer:
-      "To reach Kedarnath, drive to Sonprayag (about 7–8 hours from Rishikesh), take the shuttle to Gaurikund and trek about 16 km to the temple — 6 to 8 hours uphill on foot, or by pony or palki. Helicopters fly from the Guptkashi–Phata–Sersi area and are booked only on IRCTC HeliYatra. Plan 4–5 days from Haridwar or Rishikesh, and go in May–June or September–October.",
+      "The usual road approach to Kedarnath is via Sonprayag, followed by the local transfer to Gaurikund and the trek to the temple. The walking route is commonly described as about 16 km one way, but route conditions, walking time and transport arrangements can change. Helicopter services, when operating, use designated helipads and the official booking process for that season. Allow several days from Haridwar or Rishikesh and include a weather buffer.",
     reviewed: "2026-10-26",
     readMinutes: 6,
     sections: [
@@ -196,7 +196,7 @@ export const guides: Guide[] = [
       { q: "How long is the Kedarnath trek?", a: "About 16 km from Gaurikund to the temple. Most people take 6–8 hours to walk up and 4–6 hours to come down." },
       { q: "How many days are needed for Kedarnath?", a: "Plan 4–5 days from Haridwar or Rishikesh, including a buffer day for weather." },
       { q: "When is the best time to visit Kedarnath?", a: "May–June and September–October. The temple is closed in winter, and July–August brings monsoon landslide risk." },
-      { q: "Where do I book the Kedarnath helicopter?", a: "Only on the official IRCTC HeliYatra portal, in the pilgrim's name." },
+      { q: "Where do I book the Kedarnath helicopter?", a: "Follow the current season's official Uttarakhand government instructions and use only the designated official booking portal. Confirm the passenger name, helipad, reporting time and cancellation terms before payment." },
     ],
     related: [
       { label: "Char Dham Yatra guide", href: "/travel-guides/char-dham-yatra-guide/" },
@@ -248,7 +248,7 @@ export const guides: Guide[] = [
     metaTitle: "Uttarakhand Trip Cost: Budget for Taxi, Hotels & Days",
     description: "What a 3–5 day Uttarakhand trip costs for two people — taxi from Delhi, hotels by category and taxes — calculated from our current rates, plus how to keep costs down.",
     quickAnswer:
-      "For two people, a 4-night hill-station trip from Delhi (for example Nainital) costs roughly the amounts in the table below — the private taxi and the hotel category make up most of the cost. Travelling outside May–June, choosing a sedan and staying in a standard hotel keeps it lower.",
+      "A four-night hill-station trip from Delhi varies mainly with the route, vehicle, hotel category, travel dates and group size. When indicative prices are enabled, the example below is calculated from EcoSoul's configured rate card; it is a planning illustration, not a confirmed offer. Ask for a written quote for your exact dates and requirements.",
     reviewed: "2026-10-26",
     readMinutes: 4,
     widget: "trip-cost",
@@ -270,7 +270,7 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
-      { q: "What is the cost of a Nainital trip from Delhi for 2 people?", a: "See the table on this page — it is calculated from our current taxi and hotel rates for a 4-night trip. Your written quote gives the exact price for your dates." },
+      { q: "What is the cost of a Nainital trip from Delhi for 2 people?", a: "The indicative example on this page uses the configured taxi and hotel rate card for a five-day, four-night trip. Your actual total depends on dates, vehicle, hotel availability and inclusions; request a written quote before making a booking decision." },
       { q: "Is a train cheaper than a taxi from Delhi?", a: "Usually yes for the long leg: take a train to Kathgodam, Haridwar or Dehradun and a taxi from there. A taxi from home is more convenient for families with luggage." },
       { q: "Does the cost include GST?", a: "The estimates on this page include service charges and GST. Tolls, parking, meals and activities are extra." },
     ],

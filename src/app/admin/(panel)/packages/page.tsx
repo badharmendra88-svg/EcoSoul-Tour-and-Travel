@@ -20,7 +20,7 @@ export default async function AdminPackagesPage() {
         eyebrow="Content"
         title="Packages"
         subtitle={`${published} published of ${packages.length}. Pause a package to hide it instantly if it becomes unavailable or unsafe.`}
-        actions={<Link href="/admin/packages/new/" className="btn-admin-primary"><Icon name="plus" /> New package</Link>}
+        actions={<><Link href="/api/admin/content-export/?type=packages" className="btn-admin-ghost">Export CSV</Link><Link href="/admin/packages/new/" className="btn-admin-primary"><Icon name="plus" /> New package</Link></>}
       />
       {packages.length === 0 ? (
         <div className="panel"><EmptyState icon="package" title="No packages yet" action={<Link href="/admin/packages/new/" className="btn-admin-primary">Create package</Link>} /></div>

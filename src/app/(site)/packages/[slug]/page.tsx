@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WhatsAppButton } from "@/components/ContactButtons";
+import { FaqList } from "@/components/FaqList";
 import { TripEnquiryForm } from "@/components/forms/TripEnquiryForm";
 import { PageHero } from "@/components/PageHero";
 import { TrackPackageView } from "@/components/TrackView";
@@ -54,6 +55,38 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
   const notes = parseList(p.notes);
   const price = formatPrice(p.startingPrice, p.currency);
   const scene = p.destinations[0]?.scene ?? (p.tripType === "PILGRIMAGE" ? "temple" : "mountain");
+  // This catalogue entry sells planning assistance, not a fixed 10-day escorted tour.
+  const isPlanningAssistance = p.slug === "char-dham-planning-assistance";
+  const packageFaqs = [
+    {
+      q: `How long is the ${p.title}?`,
+      a: isPlanningAssistance
+        ? "This is a planning service rather than a fixed-duration escorted tour. The route and travel duration are prepared around the current yatra season, your selected dhams and the official travel requirements."
+        : `The listed duration is ${p.durationLabel}. The day-wise itinerary below shows the planned sequence; confirm pickup, drop-off and any optional detours in your written quote.`,
+    },
+    {
+      q: `Which destinations are covered in the ${p.title}?`,
+      a: isPlanningAssistance
+        ? "Planning can cover Yamunotri, Gangotri, Kedarnath and Badrinath. The final route, sequence and travel days are confirmed against the current yatra season and your accepted itinerary."
+        : p.destinations.length
+          ? `The listed destinations are ${p.destinations.map((d) => d.name).join(", ")}. Confirm the final route and sightseeing stops in your accepted itinerary.`
+          : "This is a customised trip concept. The destinations and route are agreed with you before a written quote is issued.",
+    },
+    {
+      q: `What is included in the ${p.title}?`,
+      a: inclusions.length ? inclusions.join("; ") : "Inclusions are confirmed in the written quote. Ask for every hotel, meal, transfer and service to be listed before accepting.",
+    },
+    {
+      q: `What is not included in the ${p.title}?`,
+      a: exclusions.length ? exclusions.join("; ") : "Anything not expressly listed as included should be treated as excluded until it is confirmed in writing.",
+    },
+    {
+      q: `How is the price for the ${p.title} confirmed?`,
+      a: price
+        ? `The displayed starting price is ${price}${p.priceBasis ? ` (${p.priceBasis})` : ""}. It is indicative; the final itemised quote confirms the price for your dates, group size, vehicle and stay requirements.`
+        : "The price is provided on request. EcoSoul confirms an itemised quote based on your dates, group size, vehicle and stay requirements before you accept the booking.",
+    },
+  ];
 
   return (
     <>
@@ -63,14 +96,15 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd({
           "@context": "https://schema.org",
-          "@type": "TouristTrip",
+          "@type": isPlanningAssistance ? "Service" : "TouristTrip",
           name: p.title,
           description: p.summary,
           url: `${site.url}/packages/${p.slug}/`,
           ...(p.imageUrl ? { image: `${site.url}${p.imageUrl}` } : {}),
-          touristType: p.audience || undefined,
+          ...(!isPlanningAssistance && p.audience ? { touristType: p.audience } : {}),
+          ...(isPlanningAssistance ? { areaServed: { "@type": "AdministrativeArea", name: "Uttarakhand, India" } } : {}),
           provider: { "@type": "TravelAgency", name: site.name, url: site.url },
-          ...(itinerary.length
+          ...(!isPlanningAssistance && itinerary.length
             ? {
                 itinerary: {
                   "@type": "ItemList",
@@ -79,7 +113,8 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
                 },
               }
             : {}),
-          ...(p.destinations.length ? { subjectOf: p.destinations.map((d) => ({ "@type": "TouristDestination", name: d.name, url: `${site.url}/destinations/${d.slug}/` })) } : {}),
+          ...(isPlanningAssistance ? { serviceType: "Char Dham Yatra route and travel planning assistance" } : {}),
+          ...(!isPlanningAssistance && p.destinations.length ? { subjectOf: p.destinations.map((d) => ({ "@type": "TouristDestination", name: d.name, url: `${site.url}/destinations/${d.slug}/` })) } : {}),
         })}
       />
       {/* Offer markup only when a real, visible price exists (review §3) */}
@@ -145,15 +180,15 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
 
           {itinerary.length > 0 && (
             <section>
-              <h2 className="h2">Day-wise itinerary</h2>
+              <h2 className="h2">{isPlanningAssistance ? "How the planning process works" : "Day-wise itinerary"}</h2>
               <ol className="mt-6 space-y-4 border-l-2 border-forest-200 pl-6">
-                {itinerary.map((day) => (
+                {itinerary.map((day, index) => (
                   <li key={day.day} className="relative">
                     <span className="absolute top-0.5 -left-[35px] flex h-6 w-6 items-center justify-center rounded-full bg-forest-700 text-xs font-bold text-white">
-                      {day.day}
+                      {index + 1}
                     </span>
                     <h3 className="font-semibold text-forest-900">
-                      Day {day.day}: {day.title}
+                      {isPlanningAssistance ? `Step ${index + 1}: ${day.title}` : `Day ${day.day}: ${day.title}`}
                     </h3>
                     <p className="mt-1 leading-relaxed text-slate-600">{day.detail}</p>
                   </li>
@@ -161,6 +196,24 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
               </ol>
             </section>
           )}
+
+          <section className="rounded-2xl border border-forest-100 bg-forest-50/60 p-6">
+            <h2 className="font-semibold text-forest-900">What to confirm before booking</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">
+              Before accepting a quote, make sure the written details match your trip. Ask us to confirm:
+            </p>
+            <ul className="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+              <li>Travel dates, number of nights and day-wise route.</li>
+              <li>Hotel names or category, room occupancy and meal plan.</li>
+              <li>Vehicle type, passenger capacity and included travel days.</li>
+              <li>Whether tolls, parking, permits and state taxes are included or extra.</li>
+              <li>Price basis, applicable taxes, advance amount and balance-payment terms.</li>
+              <li>Quote validity, availability and cancellation conditions.</li>
+            </ul>
+            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              The accepted written quote and booking terms—not an enquiry alone—confirm the agreed arrangements.
+            </p>
+          </section>
 
           <section className="grid gap-6 sm:grid-cols-2">
             <div className="card p-6">
@@ -197,6 +250,13 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
               </ul>
             </section>
           )}
+
+          <section aria-labelledby="package-faqs">
+            <h2 id="package-faqs" className="h2">Questions about this package</h2>
+            <div className="mt-4">
+              <FaqList faqs={packageFaqs} />
+            </div>
+          </section>
 
           <section className="rounded-2xl bg-forest-50 p-6 text-sm text-slate-700">
             <h2 className="font-semibold text-forest-900">How the price is worked out</h2>

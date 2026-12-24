@@ -63,8 +63,22 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <p className="mt-2 text-lg leading-relaxed text-slate-800">{g.quickAnswer}</p>
           </section>
 
+          <nav aria-label="On this page" className="not-prose rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="font-semibold text-forest-900">On this page</h2>
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+              {g.sections.map((section, index) => (
+                <li key={section.heading}>
+                  <a href={"#guide-section-" + (index + 1)} className="text-forest-700 underline-offset-4 hover:underline">
+                    {section.heading}
+                  </a>
+                </li>
+              ))}
+              <li><a href="#guide-faqs" className="text-forest-700 underline-offset-4 hover:underline">Frequently asked questions</a></li>
+            </ul>
+          </nav>
+
           {g.sections.map((s, i) => (
-            <div key={s.heading}>
+            <div key={s.heading} id={"guide-section-" + (i + 1)} className="scroll-mt-24">
               <h2>{s.heading}</h2>
               {s.paras?.map((p) => <p key={p}>{p}</p>)}
               {s.bullets && (
@@ -76,7 +90,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             </div>
           ))}
 
-          <h2>Frequently asked questions</h2>
+          <h2 id="guide-faqs">Frequently asked questions</h2>
           <FaqList faqs={g.faqs} />
 
           <p className="text-sm text-slate-500">
