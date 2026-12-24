@@ -1,4 +1,3 @@
-import type { Prisma } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/admin-auth";
 import { can } from "@/lib/permissions";
@@ -6,12 +5,12 @@ import { can } from "@/lib/permissions";
 function cell(value: unknown) {
   if (value == null) return "";
   const raw = typeof value === "string" ? value : value instanceof Date ? value.toISOString() : String(value);
-  const safe = /^\\s*[=+\\-@|]/.test(raw) || /^[\\t\\r]/.test(raw) ? "'" + raw : raw;
-  return /[",\\n\\r]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
+  const safe = /^\s*[=+\-@|]/.test(raw) || /^[\t\r]/.test(raw) ? "'" + raw : raw;
+  return /[",\n\r]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 }
 
 function csv(columns: readonly string[], rows: Record<string, unknown>[]) {
-  return "\\uFEFF" + [columns.join(","), ...rows.map((row) => columns.map((key) => cell(row[key])).join(","))].join("\\r\\n");
+  return "\uFEFF" + [columns.join(","), ...rows.map((row) => columns.map((key) => cell(row[key])).join(","))].join("\r\n");
 }
 
 export async function GET(request: Request) {
@@ -44,7 +43,7 @@ export async function GET(request: Request) {
   return new Response(body, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${filename}-${date}.csv"`,
+      "Content-Disposition": \`attachment; filename="\${filename}-\${date}.csv"\`,
       "Cache-Control": "no-store",
     },
   });
