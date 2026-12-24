@@ -55,6 +55,8 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
   const notes = parseList(p.notes);
   const price = formatPrice(p.startingPrice, p.currency);
   const scene = p.destinations[0]?.scene ?? (p.tripType === "PILGRIMAGE" ? "temple" : "mountain");
+  // This catalogue entry sells planning assistance, not a fixed 10-day escorted tour.
+  const isPlanningAssistance = p.slug === "char-dham-planning-assistance";
   const packageFaqs = [
     {
       q: `How long is the ${p.title}?`,
@@ -90,14 +92,14 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd({
           "@context": "https://schema.org",
-          "@type": "TouristTrip",
+          "@type": isPlanningAssistance ? "Service" : "TouristTrip",
           name: p.title,
           description: p.summary,
           url: `${site.url}/packages/${p.slug}/`,
           ...(p.imageUrl ? { image: `${site.url}${p.imageUrl}` } : {}),
           touristType: p.audience || undefined,
           provider: { "@type": "TravelAgency", name: site.name, url: site.url },
-          ...(itinerary.length
+          ...(!isPlanningAssistance && itinerary.length
             ? {
                 itinerary: {
                   "@type": "ItemList",
@@ -106,6 +108,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
                 },
               }
             : {}),
+          ...(isPlanningAssistance ? { serviceType: "Char Dham Yatra route and travel planning assistance" } : {}),
           ...(p.destinations.length ? { subjectOf: p.destinations.map((d) => ({ "@type": "TouristDestination", name: d.name, url: `${site.url}/destinations/${d.slug}/` })) } : {}),
         })}
       />
@@ -172,15 +175,15 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
 
           {itinerary.length > 0 && (
             <section>
-              <h2 className="h2">Day-wise itinerary</h2>
+              <h2 className="h2">{isPlanningAssistance ? "How the planning process works" : "Day-wise itinerary"}</h2>
               <ol className="mt-6 space-y-4 border-l-2 border-forest-200 pl-6">
-                {itinerary.map((day) => (
+                {itinerary.map((day, index) => (
                   <li key={day.day} className="relative">
                     <span className="absolute top-0.5 -left-[35px] flex h-6 w-6 items-center justify-center rounded-full bg-forest-700 text-xs font-bold text-white">
-                      {day.day}
+                      {index + 1}
                     </span>
                     <h3 className="font-semibold text-forest-900">
-                      Day {day.day}: {day.title}
+                      {isPlanningAssistance ? `Step ${index + 1}: ${day.title}` : `Day ${day.day}: ${day.title}`}
                     </h3>
                     <p className="mt-1 leading-relaxed text-slate-600">{day.detail}</p>
                   </li>
