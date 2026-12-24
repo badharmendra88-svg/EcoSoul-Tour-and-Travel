@@ -60,13 +60,17 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
   const packageFaqs = [
     {
       q: `How long is the ${p.title}?`,
-      a: `The listed duration is ${p.durationLabel}. The day-wise itinerary below shows the planned sequence; confirm pickup, drop-off and any optional detours in your written quote.`,
+      a: isPlanningAssistance
+        ? "This is a planning service rather than a fixed-duration escorted tour. The route and travel duration are prepared around the current yatra season, your selected dhams and the official travel requirements."
+        : `The listed duration is ${p.durationLabel}. The day-wise itinerary below shows the planned sequence; confirm pickup, drop-off and any optional detours in your written quote.`,
     },
     {
       q: `Which destinations are covered in the ${p.title}?`,
-      a: p.destinations.length
-        ? `The listed destinations are ${p.destinations.map((d) => d.name).join(", ")}. Confirm the final route and sightseeing stops in your accepted itinerary.`
-        : "This is a customised trip concept. The destinations and route are agreed with you before a written quote is issued.",
+      a: isPlanningAssistance
+        ? "Planning can cover Yamunotri, Gangotri, Kedarnath and Badrinath. The final route, sequence and travel days are confirmed against the current yatra season and your accepted itinerary."
+        : p.destinations.length
+          ? `The listed destinations are ${p.destinations.map((d) => d.name).join(", ")}. Confirm the final route and sightseeing stops in your accepted itinerary.`
+          : "This is a customised trip concept. The destinations and route are agreed with you before a written quote is issued.",
     },
     {
       q: `What is included in the ${p.title}?`,
@@ -97,7 +101,8 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
           description: p.summary,
           url: `${site.url}/packages/${p.slug}/`,
           ...(p.imageUrl ? { image: `${site.url}${p.imageUrl}` } : {}),
-          touristType: p.audience || undefined,
+          ...(!isPlanningAssistance && p.audience ? { touristType: p.audience } : {}),
+          ...(isPlanningAssistance ? { areaServed: { "@type": "AdministrativeArea", name: "Uttarakhand, India" } } : {}),
           provider: { "@type": "TravelAgency", name: site.name, url: site.url },
           ...(!isPlanningAssistance && itinerary.length
             ? {
@@ -109,7 +114,7 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
               }
             : {}),
           ...(isPlanningAssistance ? { serviceType: "Char Dham Yatra route and travel planning assistance" } : {}),
-          ...(p.destinations.length ? { subjectOf: p.destinations.map((d) => ({ "@type": "TouristDestination", name: d.name, url: `${site.url}/destinations/${d.slug}/` })) } : {}),
+          ...(!isPlanningAssistance && p.destinations.length ? { subjectOf: p.destinations.map((d) => ({ "@type": "TouristDestination", name: d.name, url: `${site.url}/destinations/${d.slug}/` })) } : {}),
         })}
       />
       {/* Offer markup only when a real, visible price exists (review §3) */}
