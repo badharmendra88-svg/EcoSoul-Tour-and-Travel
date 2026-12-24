@@ -4,7 +4,13 @@ import { can } from "@/lib/permissions";
 
 function cell(value: unknown) {
   if (value == null) return "";
-  const raw = typeof value === "string" ? value : value instanceof Date ? value.toISOString() : String(value);
+  const raw = typeof value === "string"
+    ? value
+    : value instanceof Date
+      ? value.toISOString()
+      : typeof value === "object"
+        ? JSON.stringify(value) ?? ""
+        : String(value);
   const safe = /^\s*[=+\-@|]/.test(raw) || /^[\t\r]/.test(raw) ? "'" + raw : raw;
   return /[",\n\r]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 }
