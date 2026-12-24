@@ -21,7 +21,7 @@ export default async function AdminDestinationsPage() {
         eyebrow="Content"
         title="Destinations"
         subtitle="Re-check season, road and access notes regularly. Items not reviewed in 6 months are flagged."
-        actions={<><Link href="/api/admin/content-export/?type=destinations" className="btn-admin-secondary">Export CSV</Link><Link href="/admin/destinations/new/" className="btn-admin-primary"><Icon name="plus" /> New destination</Link></>}
+        actions={<><Link href="/api/admin/content-export/?type=destinations" className="btn-admin-ghost">Export CSV</Link><Link href="/admin/destinations/new/" className="btn-admin-primary"><Icon name="plus" /> New destination</Link></>}
       />
       {stale > 0 && (
         <p className="-mt-2 mb-6 flex items-center gap-2 rounded-2xl bg-amber-50 px-5 py-3 text-sm text-amber-900 ring-1 ring-amber-100">
