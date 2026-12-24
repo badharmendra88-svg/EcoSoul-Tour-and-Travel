@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WhatsAppButton } from "@/components/ContactButtons";
+import { FaqList } from "@/components/FaqList";
 import { TripEnquiryForm } from "@/components/forms/TripEnquiryForm";
 import { PageHero } from "@/components/PageHero";
 import { TrackPackageView } from "@/components/TrackView";
@@ -54,6 +55,32 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
   const notes = parseList(p.notes);
   const price = formatPrice(p.startingPrice, p.currency);
   const scene = p.destinations[0]?.scene ?? (p.tripType === "PILGRIMAGE" ? "temple" : "mountain");
+  const packageFaqs = [
+    {
+      q: `How long is the ${p.title}?`,
+      a: `The listed duration is ${p.durationLabel}. The day-wise itinerary below shows the planned sequence; confirm pickup, drop-off and any optional detours in your written quote.`,
+    },
+    {
+      q: `Which destinations are covered in the ${p.title}?`,
+      a: p.destinations.length
+        ? `The listed destinations are ${p.destinations.map((d) => d.name).join(", ")}. Confirm the final route and sightseeing stops in your accepted itinerary.`
+        : "This is a customised trip concept. The destinations and route are agreed with you before a written quote is issued.",
+    },
+    {
+      q: `What is included in the ${p.title}?`,
+      a: inclusions.length ? inclusions.join("; ") : "Inclusions are confirmed in the written quote. Ask for every hotel, meal, transfer and service to be listed before accepting.",
+    },
+    {
+      q: `What is not included in the ${p.title}?`,
+      a: exclusions.length ? exclusions.join("; ") : "Anything not expressly listed as included should be treated as excluded until it is confirmed in writing.",
+    },
+    {
+      q: `How is the price for the ${p.title} confirmed?`,
+      a: price
+        ? `The displayed starting price is ${price}${p.priceBasis ? ` (${p.priceBasis})` : ""}. It is indicative; the final itemised quote confirms the price for your dates, group size, vehicle and stay requirements.`
+        : "The price is provided on request. EcoSoul confirms an itemised quote based on your dates, group size, vehicle and stay requirements before you accept the booking.",
+    },
+  ];
 
   return (
     <>
@@ -215,6 +242,13 @@ export default async function PackagePage({ params }: { params: Promise<{ slug: 
               </ul>
             </section>
           )}
+
+          <section aria-labelledby="package-faqs">
+            <h2 id="package-faqs" className="h2">Questions about this package</h2>
+            <div className="mt-4">
+              <FaqList faqs={packageFaqs} />
+            </div>
+          </section>
 
           <section className="rounded-2xl bg-forest-50 p-6 text-sm text-slate-700">
             <h2 className="font-semibold text-forest-900">How the price is worked out</h2>
