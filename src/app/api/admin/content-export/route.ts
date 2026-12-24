@@ -24,7 +24,7 @@ export async function GET(request: Request) {
   let filename: string;
   if (type === "destinations") {
     const rows = await db.destination.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] });
-    const columns = ["id", "name", "slug", "region", "cluster", "bestFor", "summary", "intro", "bestTime", "howToReach", "suggestedDuration", "experiences", "practical", "faqs", "seoTitle", "seoDescription", "status", "sortOrder", "reviewedAt", "updatedAt"] as const;
+    const columns = ["id", "name", "slug", "region", "cluster", "scene", "bestFor", "imageUrl", "imageAlt", "imageCredit", "summary", "intro", "bestTime", "howToReach", "suggestedDuration", "experiences", "practical", "faqs", "seoTitle", "seoDescription", "status", "sortOrder", "reviewedAt", "createdAt", "updatedAt"] as const;
     body = csv(columns, rows as unknown as Record<string, unknown>[]);
     filename = "ecosoul-destinations";
   } else if (type === "packages") {
@@ -32,7 +32,7 @@ export async function GET(request: Request) {
       orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
       include: { destinations: { select: { name: true, slug: true } } },
     });
-    const columns = ["id", "title", "slug", "summary", "durationDays", "durationLabel", "tripType", "audience", "startingPrice", "currency", "priceBasis", "season", "itinerary", "inclusions", "exclusions", "notes", "internalNotes", "destinations", "featured", "status", "seoTitle", "seoDescription", "sortOrder", "createdAt", "updatedAt"] as const;
+    const columns = ["id", "title", "slug", "summary", "durationDays", "durationLabel", "tripType", "audience", "startingPrice", "currency", "priceBasis", "season", "itinerary", "inclusions", "exclusions", "notes", "imageUrl", "imageAlt", "imageCredit", "destinations", "featured", "status", "seoTitle", "seoDescription", "sortOrder", "createdAt", "updatedAt"] as const;
     body = csv(columns, rows.map((row) => ({ ...row, destinations: JSON.stringify(row.destinations) })));
     filename = "ecosoul-packages";
   } else {
