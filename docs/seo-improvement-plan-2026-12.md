@@ -149,7 +149,21 @@ These are lab results from a 10-page sample, not field Core Web Vitals:
 
 Desktop scores in the same sample were generally 97–100. The mobile sample flagged unused JavaScript, render-blocking CSS, image-delivery opportunities, and main-thread work on some pages. The route and guide samples also flagged low-contrast text; the shared floating help-chat button had an accessible-name mismatch. These findings need page-level verification before broad changes.
 
-A new 50-page crawl plus 20 Lighthouse tests was started on 27 December 2026; at the time of this update its crawl had completed and its Lighthouse phase was still running. Do not treat that run as a completed result.
+A new audit completed on 27 December 2026: 50 pages crawled and Lighthouse completed for 10 representative pages on mobile and desktop (20 tests total). The crawl still reached the 50-page cap, leaving 170 discovered URLs outside this sample. The only crawl findings were that coverage warning and one informational slow response on /uttarakhand/tour-packages/ (2,557 ms).
+
+Latest mobile Lighthouse sample:
+- Homepage: 87/100 performance; LCP 3.77 s.
+- Destinations: 96/100; LCP 2.76 s.
+- Hindi Char Dham: 96/100; LCP 2.73 s.
+- Hindi Kedarnath: 92/100; LCP 3.24 s.
+- Hindi Nainital taxi: 93/100; LCP 2.97 s.
+- Hotel booking: 96/100; LCP 2.73 s.
+- How to reach Uttarakhand: 92/100; LCP 3.23 s.
+- Taxi listing: 95/100; LCP 2.95 s.
+- Delhi–Dehradun taxi: 94/100; LCP 3.02 s.
+- Travel guides: 95/100; LCP 2.89 s.
+
+Desktop performance scores were 99/100 on the homepage and 100/100 on the other nine sampled pages. These are Lighthouse lab scores, not real-user Core Web Vitals. The latest crawl does not establish that all 220 discovered URLs are healthy; the remaining 170 still need coverage.
 
 ### Development-branch changes made
 
