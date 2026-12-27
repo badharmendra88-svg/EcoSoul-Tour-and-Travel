@@ -58,17 +58,27 @@ export async function generateMetadata({ params }: { params: Promise<{ route: st
   const from = shortName(r.from);
   const to = shortName(r.to);
   const isKathgodamNainital = r.slug === "kathgodam-to-nainital";
+  const isPantnagarMukteshwar = r.slug === "pantnagar-airport-to-mukteshwar";
   const meta = pageMeta({
-    // Admin → Settings → Website prices decides whether a ₹ figure may appear in search results.
-    // Use the full railhead name for this high-intent station-to-destination page.
+    // Keep public fare claims conditional on the admin's Website prices setting.
+    // GSC shows commercial demand for the Kathgodam route and distance-led demand
+    // for Pantnagar–Mukteshwar, so these two snippets answer those intents directly.
     title: isKathgodamNainital
-      ? "Kathgodam Railway Station to Nainital Taxi | Fare & Booking"
-      : rates.showFares ? `${from} to ${to} Taxi: ${rupees(cheapest.oneWay.low)}+ Fare` : `${from} to ${to} Taxi Service`,
+      ? rates.showFares
+        ? "Kathgodam to Nainital Taxi Fare | 35 km Route"
+        : "Kathgodam to Nainital Taxi | 35 km & Quote"
+      : isPantnagarMukteshwar
+        ? "Pantnagar Airport to Mukteshwar Taxi & Distance"
+        : rates.showFares ? `${from} to ${to} Taxi: ${rupees(cheapest.oneWay.low)}+ Fare` : `${from} to ${to} Taxi Service`,
     description: isKathgodamNainital
-      ? "Need a taxi from Kathgodam Railway Station to Nainital? Compare sedan and SUV options for the 35 km hill drive, share your train details and request a written fare quote."
-      : rates.showFares
-        ? `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way and round-trip fares for sedan, SUV and tempo traveller, plus a written quote.`
-        : `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way or round trip in a sedan, SUV or tempo traveller, with a written quote.`,
+      ? rates.showFares
+        ? "Taxi from Kathgodam to Nainital: 35 km, usually 1–1.5 hours from the railway station. Compare sedan and SUV fares, then request pickup confirmation."
+        : "Taxi from Kathgodam to Nainital: 35 km, usually 1–1.5 hours from the railway station. Compare sedan, SUV and tempo traveller options and request a written fare quote."
+      : isPantnagarMukteshwar
+        ? `Pantnagar Airport to Mukteshwar is about ${r.km} km by road and usually takes ${r.time}. Compare sedan, SUV and tempo traveller options, then request a written taxi quote.`
+        : rates.showFares
+          ? `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way and round-trip fares for sedan, SUV and tempo traveller, plus a written quote.`
+          : `${from} to ${to} taxi with a hill driver: ${r.km} km, ${r.time}. One-way or round trip in a sedan, SUV or tempo traveller, with a written quote.`,
     path: routePath(r),
     image: dest?.imageUrl ?? heroForPlace(r.to.id).url,
     imageAlt: dest?.imageUrl ? dest.imageAlt : heroForPlace(r.to.id).alt,
