@@ -115,3 +115,60 @@ Before merging or deploying:
 - [ ] Re-run Search Console monitoring after the eventual approved deployment.
 
 No production files, database settings, public fare settings or Vercel deployment settings were changed by this work.
+
+
+## 27 December 2026 — mobile UX and performance follow-up
+
+### Fresh Search Console opportunities (24 September–24 December 2026)
+
+A query/page report found these near-page-one opportunities (average positions 5–20, at least 5 impressions):
+
+| Query | Landing page | Impressions | Average position |
+|---|---|---:|---:|
+| pantnagar to mukteshwar distance | /taxi/pantnagar-airport-to-mukteshwar/ | 93 | 6.9 |
+| pantnagar airport to mukteshwar distance | /taxi/pantnagar-airport-to-mukteshwar/ | 38 | 6.1 |
+| mukteshwar to pantnagar airport | /taxi/pantnagar-airport-to-mukteshwar/ | 18 | 6.3 |
+| haldwani to naukuchiatal distance | /taxi/haldwani-to-naukuchiatal/ | 11 | 8.5 |
+| naukuchiatal to haldwani distance | /taxi/haldwani-to-naukuchiatal/ | 8 | 10.0 |
+| kathgodam to naukuchiatal distance | /taxi/kathgodam-to-naukuchiatal/ | 8 | 8.4 |
+| nainital to naukuchiatal distance by road | /taxi/nainital-to-naukuchiatal/ | 5 | 9.0 |
+
+Action: protect the Pantnagar–Mukteshwar page's current visibility and improve its factual route answer, image and internal links. Review the Naukuchiatal route pages for distinct, accurate route facts and useful travel details before changing metadata. Do not create duplicate pages for close query variants.
+
+### Mobile Lighthouse baseline (audit dated 23 December 2026)
+
+These are lab results from a 10-page sample, not field Core Web Vitals:
+
+| Page | Mobile performance | LCP |
+|---|---:|---:|
+| Homepage | 87/100 | 3.95 s |
+| Taxi: Delhi–Dehradun | 64/100 | 3.25 s |
+| Travel guides listing | 71/100 | 3.04 s |
+| Taxi listing | 91/100 | 3.39 s |
+| Hotel booking | 96/100 | 2.80 s |
+
+Desktop scores in the same sample were generally 97–100. The mobile sample flagged unused JavaScript, render-blocking CSS, image-delivery opportunities, and main-thread work on some pages. The route and guide samples also flagged low-contrast text; the shared floating help-chat button had an accessible-name mismatch. These findings need page-level verification before broad changes.
+
+A new 50-page crawl plus 20 Lighthouse tests was started on 27 December 2026; at the time of this update its crawl had completed and its Lighthouse phase was still running. Do not treat that run as a completed result.
+
+### Development-branch changes made
+
+Working branch: `seo/ux-performance-dec-2026` (based on `design/adobe-express-workflow`, which already includes the two route-metadata improvements above).
+
+1. `src/components/HelpChat.tsx`: added a state-dependent accessible name to the floating help-chat launcher ("Open EcoSoul help chat" / "Close EcoSoul help chat").
+2. `src/app/(site)/page.tsx`: made the primary "Explore Tour Packages" hero CTA visible on mobile; retained the secondary "How to reach" link for large screens to avoid crowding the mobile hero.
+
+Commits:
+- Help-chat accessible name: `9210654c5a5dddd4456a51668e4a397ac228537`
+- Mobile homepage CTA: `9729ab3d75aecaaa7fcb98851a1ae480101bd097`
+
+### Validation still required
+
+- The GitHub connector did not report push-triggered workflow runs for these commits.
+- A local Next.js lint, typecheck and production build have not yet been run on this branch.
+- No Vercel preview URL has been verified for this branch.
+- The production site has not been changed by these commits.
+- Re-test the mobile homepage and floating help-chat accessibility after a preview build.
+- Investigate the largest JavaScript chunk and render-blocking CSS with bundle analysis before attempting broad script or stylesheet refactors.
+- Obtain licensed, genuine Uttarakhand photos for the hero and service cards. The owner must provide or confirm commercial-use rights for any third-party photography before upload.
+
