@@ -136,9 +136,9 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 hidden flex-wrap gap-3 lg:flex">
-              <Link href="/uttarakhand/tour-packages/" className="btn-primary px-6 py-3 text-base">Explore Tour Packages</Link>
-              <Link href="/how-to-reach-uttarakhand/" className="btn-ghost-light px-6 py-3 text-base">How to reach</Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/uttarakhand/tour-packages/" className="btn-primary inline-flex w-full justify-center px-6 py-3 text-base sm:w-auto">Explore Tour Packages</Link>
+              <Link href="/how-to-reach-uttarakhand/" className="btn-ghost-light hidden px-6 py-3 text-base lg:inline-flex">How to reach</Link>
             </div>
           </div>
           {/* Booking card with stacked "cards" behind it for a 3D layered look */}
