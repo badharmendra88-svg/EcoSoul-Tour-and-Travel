@@ -24,17 +24,17 @@ export function MagneticEffects() {
         target.style.setProperty("--magnetic-transform", `translate3d(${(x * 7).toFixed(1)}px, ${(y * 7).toFixed(1)}px, 0)`);
       });
     };
+    const out = (event: PointerEvent) => { if (event.relatedTarget === null) reset(); };
     const reset = () => {
       if (active) active.style.removeProperty("--magnetic-transform");
       active = null;
     };
     document.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerout", (event) => {
-      if (event.relatedTarget === null) reset();
-    });
+    document.addEventListener("pointerout", out);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerout", out);
       reset();
     };
   }, []);
