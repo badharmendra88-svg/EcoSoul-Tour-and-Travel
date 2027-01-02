@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { mainNav, mobileExtraNav, site } from "@/config/site";
 import { Logo } from "./Logo";
+import { SearchPanel } from "./SearchPanel";
 
 export function Header() {
   const pathname = usePathname();
@@ -45,12 +46,13 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SearchPanel />
           <Link href="/customise-my-trip/" className="btn-primary hidden sm:inline-flex">
             Plan My Trip
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-forest-800 hover:bg-forest-50 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-forest-800 transition-transform duration-200 hover:bg-forest-50 active:scale-90 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -64,7 +66,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-slate-200 bg-cream lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="origin-top border-t border-slate-200 bg-cream lg:hidden animate-menu-in">
           <ul className="container-page grid gap-1 py-3">
             {mainNav.map((item) => (
               <li key={item.href}>
