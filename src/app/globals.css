@@ -406,3 +406,36 @@ select.admin-input:disabled {
     }
   }
 }
+
+
+/* Interaction refinements — responsive and reduced-motion safe */
+@keyframes menu-origin-in {
+  from { opacity: 0; transform: translateY(-8px) scaleY(.97); }
+  to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-menu-in { animation: menu-origin-in 180ms cubic-bezier(.2,.8,.2,1) both; }
+  .search-panel { transform-origin: top right; animation: menu-origin-in 160ms ease-out both; }
+}
+.tab-pill-indicator {
+  position: absolute;
+  z-index: 0;
+  inset-block: 0.35rem;
+  left: 0.35rem;
+  width: calc(50% - 0.35rem);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(3 41 26 / .10), inset 0 -3px 0 var(--color-accent);
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.tab-pill-right { transform: translateX(100%); }
+.btn-primary, .btn-secondary {
+  transform: var(--magnetic-transform, translate3d(0,0,0));
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-pill-indicator, .animate-menu-in, .search-panel { animation: none !important; transition: none !important; }
+}
+@media (hover: none), (pointer: coarse) {
+  .btn-primary, .btn-secondary { transform: none; }
+}
