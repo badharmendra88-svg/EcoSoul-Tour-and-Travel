@@ -5,6 +5,7 @@ import { site } from "@/config/site";
 import { DEFAULT_SHARE_IMAGE, INDEX_ROBOTS } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { ServiceWorker } from "@/components/ServiceWorker";
+import { MagneticEffects } from "@/components/MagneticEffects";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -59,6 +60,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {`(function(){try{var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='reload')return;history.scrollRestoration='manual';if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);var top=function(){window.scrollTo(0,0)};top();addEventListener('DOMContentLoaded',top);addEventListener('load',function(){top();setTimeout(function(){history.scrollRestoration='auto'},0)})}catch(e){}})();`}
         </Script>
         {children}
+        <MagneticEffects />
         <ServiceWorker />
         {/* Google Analytics / Meta Pixel load from the public site layout, only after cookie consent */}
       </body>
