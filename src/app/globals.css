@@ -431,7 +431,7 @@ select.admin-input:disabled {
 }
 .tab-pill-right { transform: translateX(100%); }
 .btn-primary, .btn-secondary {
-  transform: var(--magnetic-transform, translate3d(0,0,0));
+  translate: var(--magnetic-translate, 0 0);
 }
 @media (prefers-reduced-motion: reduce) {
   .tab-pill-indicator, .animate-menu-in, .search-panel { animation: none !important; transition: none !important; }
