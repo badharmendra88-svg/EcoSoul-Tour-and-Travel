@@ -13,7 +13,7 @@ export function MagneticEffects() {
     let frame = 0;
     const move = (event: PointerEvent) => {
       const target = (event.target as Element | null)?.closest<HTMLElement>(".btn-primary, .btn-secondary");
-      if (active && active !== target) active.style.removeProperty("--magnetic-transform");
+      if (active && active !== target) active.style.removeProperty("--magnetic-translate");
       active = target;
       if (!target) return;
       cancelAnimationFrame(frame);
@@ -21,14 +21,14 @@ export function MagneticEffects() {
         const rect = target.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
-        target.style.setProperty("--magnetic-transform", `translate3d(${(x * 7).toFixed(1)}px, ${(y * 7).toFixed(1)}px, 0)`);
+        target.style.setProperty("--magnetic-translate", `${(x * 7).toFixed(1)}px ${(y * 7).toFixed(1)}px`);
       });
     };
-    const out = (event: PointerEvent) => { if (event.relatedTarget === null) reset(); };
     const reset = () => {
-      if (active) active.style.removeProperty("--magnetic-transform");
+      if (active) active.style.removeProperty("--magnetic-translate");
       active = null;
     };
+    const out = (event: PointerEvent) => { if (event.relatedTarget === null) reset(); };
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerout", out);
     return () => {
