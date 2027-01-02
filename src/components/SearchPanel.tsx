@@ -34,7 +34,7 @@ export function SearchPanel() {
         {open ? <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 6 12 12M18 6 6 18"/></svg> :
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>}
       </button>
-      {open && <div id="site-search-panel" role="dialog" aria-label="Search EcoSoul" className="search-panel absolute right-0 top-12 z-50 w-[min( calc(100vw - 2rem), 22rem)] rounded-2xl border border-forest-100 bg-white p-4 shadow-2xl">
+      {open && <div id="site-search-panel" role="dialog" aria-label="Search EcoSoul" className="search-panel absolute right-0 top-12 z-50 w-[min(100vw-2rem,22rem)] rounded-2xl border border-forest-100 bg-white p-4 shadow-2xl">
         <label htmlFor="site-search-input" className="mb-2 block text-sm font-semibold text-forest-900">Where would you like to go?</label>
         <input id="site-search-input" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search destinations, taxis, guides…" className="input" />
         <p className="mb-2 mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">{query ? "Matching pages" : "Popular pages"}</p>
