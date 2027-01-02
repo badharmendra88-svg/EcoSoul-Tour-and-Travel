@@ -16,7 +16,8 @@ export function HeroBooking({ rates, destinations, tripTypes }: { rates: Estimat
   const { showFares } = useSiteSettings();
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
-      <div role="tablist" aria-label="What do you need?" className="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+      <div role="tablist" aria-label="What do you need?" className="relative grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+        <span aria-hidden="true" className={`tab-pill-indicator ${tab === "trip" ? "tab-pill-right" : ""}`} />
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -26,7 +27,7 @@ export function HeroBooking({ rates, destinations, tripTypes }: { rates: Estimat
             aria-selected={tab === t.id}
             aria-controls={`hero-panel-${t.id}`}
             onClick={() => setTab(t.id)}
-            className={`flex items-center justify-center gap-2 px-3 py-3.5 text-sm font-semibold transition-colors ${
+            className={`relative z-10 flex items-center justify-center gap-2 px-3 py-3.5 text-sm font-semibold transition-colors ${
               tab === t.id ? "bg-white text-forest-800 shadow-[inset_0_-3px_0_var(--color-accent)]" : "text-slate-500 hover:text-forest-800"
             }`}
           >
